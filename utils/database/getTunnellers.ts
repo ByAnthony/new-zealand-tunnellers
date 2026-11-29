@@ -7,7 +7,7 @@ import { rollQuery } from "@/utils/database/queries/rollQuery";
 import { withConnection } from "@/utils/database/withConnection";
 
 // Bump after database changes that affect the roll/search data.
-const TUNNELLERS_CACHE_VERSION = "2026-11-13-update-tunneller-data";
+const TUNNELLERS_CACHE_VERSION = "2026-11-29-update-tunneller-data";
 
 function parseCoordinate(value: string | null): number | null {
   if (!value) return null;
