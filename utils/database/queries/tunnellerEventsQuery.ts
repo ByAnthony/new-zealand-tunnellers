@@ -15,9 +15,10 @@ export const tunnellerEventsQuery = async (
     , event_join.event_img AS image
     FROM event_join
     JOIN event ON event_join.event_fk = event.event_id
-    WHERE event_join.event_t_id=${id} ORDER BY date ASC, event_join.event_sequence`;
+    WHERE event_join.event_t_id = ? ORDER BY date ASC, event_join.event_sequence`;
 
-  const [results] =
-    await connection.execute<(SingleEventData & RowDataPacket)[]>(query);
+  const [results] = await connection.execute<
+    (SingleEventData & RowDataPacket)[]
+  >(query, [id]);
   return results;
 };

@@ -11,7 +11,7 @@ export const nzArchivesQuery = async (
     , nz_archives.nz_archives_url AS url
     FROM nz_archives
     LEFT JOIN tunneller ON tunneller.id=nz_archives.nz_archives_t_id
-    WHERE tunneller.id=${id}`;
+    WHERE tunneller.id = ?`;
 
   const [results] = await connection.execute<(NzArchives & RowDataPacket)[]>(
     query,
