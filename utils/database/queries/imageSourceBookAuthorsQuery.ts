@@ -14,7 +14,7 @@ export const imageSourceBookAuthorsQuery = async (
     LEFT JOIN author ON author.author_id=author_book_join.author_book_a_id
     LEFT JOIN book ON author_book_join.author_book_b_id=book.book_id
     LEFT JOIN tunneller ON book.book_id=tunneller.image_source_book_fk
-    WHERE tunneller.id=${id}`;
+    WHERE tunneller.id = ?`;
 
   const [results] = await connection.execute<(Author & RowDataPacket)[]>(
     query,
