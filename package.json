@@ -49,10 +49,10 @@
     "unist-util-visit": "5.2.0"
   },
   "devDependencies": {
-    "@eslint-react/eslint-plugin": "5.30.7",
+    "@eslint-react/eslint-plugin": "5.30.8",
     "@eslint/js": "10.0.1",
-    "@next/eslint-plugin-next": "16.4.6",
-    "@playwright/test": "1.65.1",
+    "@next/eslint-plugin-next": "16.5.1",
+    "@playwright/test": "1.65.2",
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",
     "@types/jest": "30.0.0",
@@ -61,17 +61,17 @@
     "@types/node": "24.19.4",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "baseline-browser-mapping": "2.11.41",
+    "baseline-browser-mapping": "2.11.43",
     "eslint": "10.16.0",
     "eslint-config-prettier": "10.1.9",
-    "eslint-plugin-import-x": "4.18.1",
+    "eslint-plugin-import-x": "4.19.0",
     "eslint-plugin-react-hooks": "7.1.1",
-    "globals": "17.14.0",
+    "globals": "17.15.0",
     "husky": "9.1.7",
     "jest": "30.5.2",
     "jest-environment-jsdom": "30.5.2",
-    "lint-staged": "17.6.3",
+    "lint-staged": "17.7.0",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.74.0"
+    "typescript-eslint": "8.75.0"
   }
 }
