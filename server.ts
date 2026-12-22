@@ -59,13 +59,14 @@ async function getLegacyTunnellerRedirectPath(
 
 app.prepare().then(() => {
   createServer(async (req, res) => {
-    const requestUrl = new URL(req.url ?? "/", "http://localhost");
-    const pathname = requestUrl.pathname.replace(/\/$/, "");
+    const requestTarget = req.url ?? "/";
+    const pathname = requestTarget.split("?", 1)[0].replace(/\/$/, "");
 
     // Old roll detail pages used query-string IDs, for example:
     // /roll/details.php?id=274 and /fr/liste/details.php?id=274.
     // Resolve those IDs to current slug URLs and return relative redirects.
     if (pathname === "/roll/details.php") {
+      const requestUrl = new URL(requestTarget, "http://localhost");
       const path = await getLegacyTunnellerRedirectPath(
         requestUrl.searchParams.get("id") ?? undefined,
         "en",
@@ -75,6 +76,7 @@ app.prepare().then(() => {
     }
 
     if (pathname === "/fr/liste/details.php") {
+      const requestUrl = new URL(requestTarget, "http://localhost");
       const path = await getLegacyTunnellerRedirectPath(
         requestUrl.searchParams.get("id") ?? undefined,
         "fr",
