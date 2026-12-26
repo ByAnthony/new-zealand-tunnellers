@@ -112,6 +112,7 @@ export default defineConfig([
     "next-env.d.ts",
     "**/node_modules/**",
     "**/dist/**",
+    ".github/modernize/.runtime/**",
     "**/public/**",
     "**/playwright-report/**",
     "**/coverage/**",
