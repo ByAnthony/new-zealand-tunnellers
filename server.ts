@@ -1,7 +1,6 @@
 import "newrelic";
 
 import { createServer, ServerResponse } from "http";
-import { parse } from "url";
 
 import { loadEnvConfig } from "@next/env";
 import mysql from "mysql2/promise";
@@ -34,10 +33,6 @@ function permanentRedirect(res: ServerResponse, path: string) {
   res.end();
 }
 
-function firstQueryValue(value: string | string[] | undefined) {
-  return Array.isArray(value) ? value[0] : value;
-}
-
 async function getLegacyTunnellerRedirectPath(
   id: string | undefined,
   locale: Locale,
@@ -64,15 +59,16 @@ async function getLegacyTunnellerRedirectPath(
 
 app.prepare().then(() => {
   createServer(async (req, res) => {
-    const parsedUrl = parse(req.url!, true);
-    const pathname = parsedUrl.pathname?.replace(/\/$/, "");
+    const requestTarget = req.url ?? "/";
+    const pathname = requestTarget.split("?", 1)[0].replace(/\/$/, "");
 
     // Old roll detail pages used query-string IDs, for example:
     // /roll/details.php?id=274 and /fr/liste/details.php?id=274.
     // Resolve those IDs to current slug URLs and return relative redirects.
     if (pathname === "/roll/details.php") {
+      const requestUrl = new URL(requestTarget, "http://localhost");
       const path = await getLegacyTunnellerRedirectPath(
-        firstQueryValue(parsedUrl.query.id),
+        requestUrl.searchParams.get("id") ?? undefined,
         "en",
       );
       permanentRedirect(res, path);
@@ -80,15 +76,16 @@ app.prepare().then(() => {
     }
 
     if (pathname === "/fr/liste/details.php") {
+      const requestUrl = new URL(requestTarget, "http://localhost");
       const path = await getLegacyTunnellerRedirectPath(
-        firstQueryValue(parsedUrl.query.id),
+        requestUrl.searchParams.get("id") ?? undefined,
         "fr",
       );
       permanentRedirect(res, path);
       return;
     }
 
-    handle(req, res, parsedUrl);
+    handle(req, res);
   }).listen(port, () => {
     if (dev) {
       // Only log in development mode
