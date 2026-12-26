@@ -244,6 +244,11 @@
   align-items: center;
   align-self: flex-start;
   transform: translateY(-0.15rem);
+
+  img {
+    width: 10px;
+    height: auto;
+  }
 }
 
 .info-bar-nav {

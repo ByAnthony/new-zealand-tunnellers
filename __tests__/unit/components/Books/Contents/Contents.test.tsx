@@ -94,7 +94,8 @@ describe("Contents", () => {
   test("renders the artwork beside the contents list", () => {
     render(<Contents locale="en" content={enContent} />);
     const artwork = screen.getByAltText("");
-    expect(artwork).toHaveAttribute("width", "325");
+    expect(artwork).toHaveAttribute("width", "3200");
+    expect(artwork).toHaveAttribute("height", "4184");
     expect(artwork.closest(".contents-layout")).toContainElement(
       screen.getByRole("list"),
     );

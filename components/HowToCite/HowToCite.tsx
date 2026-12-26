@@ -183,14 +183,14 @@ export function HowToCite({
         {locale === "en" ? "How to cite this page" : "Comment citer cette page"}
         <button className={STYLES["copy-paste"]} onClick={handleCopy}>
           <Image
-            src={`/copy.png`}
+            src="/copy.png"
             alt={
               locale === "en"
                 ? "Copy to clipboard"
                 : "Copier dans le presse-papiers"
             }
-            width={13}
-            height={16}
+            width={384}
+            height={516}
             placeholder="empty"
           />
         </button>

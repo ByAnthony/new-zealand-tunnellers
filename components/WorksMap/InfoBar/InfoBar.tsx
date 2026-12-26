@@ -146,8 +146,8 @@ export function InfoBar({
                   <Image
                     src="/copy.png"
                     alt={copyCoordinatesLabel}
-                    width={10}
-                    height={12}
+                    width={384}
+                    height={516}
                     placeholder="empty"
                   />
                 </button>
@@ -196,8 +196,8 @@ export function InfoBar({
                   <Image
                     src="/copy.png"
                     alt={copyCoordinatesLabel}
-                    width={10}
-                    height={12}
+                    width={384}
+                    height={516}
                     placeholder="empty"
                   />
                 </button>
@@ -316,8 +316,8 @@ export function InfoBar({
                 <Image
                   src="/copy.png"
                   alt={copyCoordinatesLabel}
-                  width={10}
-                  height={12}
+                  width={384}
+                  height={516}
                   placeholder="empty"
                 />
               </button>
