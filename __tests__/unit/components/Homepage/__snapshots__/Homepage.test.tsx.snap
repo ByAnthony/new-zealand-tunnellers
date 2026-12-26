@@ -391,10 +391,10 @@ exports[`Homepage matches the snapshot for mobile viewport 1`] = `
           <img
             alt="Kiwis Dig Tunnels Too"
             class="image"
-            height="250"
+            height="4184"
             placeholder="empty"
             src="/images/books/artwork.jpg"
-            width="325"
+            width="3200"
           />
         </div>
         <p
@@ -820,10 +820,10 @@ exports[`Homepage matches the snapshot for tablet/desktop viewports 1`] = `
           <img
             alt="Kiwis Dig Tunnels Too"
             class="image"
-            height="250"
+            height="4184"
             placeholder="empty"
             src="/images/books/artwork.jpg"
-            width="325"
+            width="3200"
           />
         </div>
         <p

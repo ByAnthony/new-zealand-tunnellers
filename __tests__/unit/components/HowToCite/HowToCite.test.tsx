@@ -77,7 +77,12 @@ describe("HowToCite", () => {
 
     render(<HowToCite />);
 
-    fireEvent.click(screen.getByRole("button", { name: "Copy to clipboard" }));
+    const copyButton = screen.getByRole("button", {
+      name: "Copy to clipboard",
+    });
+    expect(copyButton.querySelector("img")).toHaveAttribute("width", "384");
+    expect(copyButton.querySelector("img")).toHaveAttribute("height", "516");
+    fireEvent.click(copyButton);
 
     await waitFor(() => {
       expect(alertSpy).toHaveBeenCalledWith(

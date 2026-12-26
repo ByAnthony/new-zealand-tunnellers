@@ -19,11 +19,11 @@ export function KiwisDigTunnelsToo() {
       </div>
       <div className={STYLES["image-container"]}>
         <Image
-          src={`/images/books/artwork.jpg`}
+          src="/images/books/artwork.jpg"
           className={STYLES.image}
           alt={t("bookTitle")}
-          width={325}
-          height={250}
+          width={3200}
+          height={4184}
           priority={true}
           placeholder="empty"
         />
