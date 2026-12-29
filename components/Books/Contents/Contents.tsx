@@ -117,8 +117,8 @@ export const Contents: React.FC<Props> = ({
                 <Image
                   src="/images/books/artwork.jpg"
                   alt=""
-                  width={325}
-                  height={250}
+                  width={3200}
+                  height={4184}
                   sizes="(min-width: 896px) 360px, 280px"
                 />
               </div>

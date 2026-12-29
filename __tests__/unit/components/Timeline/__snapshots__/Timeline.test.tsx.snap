@@ -446,10 +446,10 @@ exports[`Timeline matches the snapshot 1`] = `
         >
           <img
             alt="Copy to clipboard"
-            height="16"
+            height="516"
             placeholder="empty"
             src="/copy.png"
-            width="13"
+            width="384"
           />
         </button>
       </h3>

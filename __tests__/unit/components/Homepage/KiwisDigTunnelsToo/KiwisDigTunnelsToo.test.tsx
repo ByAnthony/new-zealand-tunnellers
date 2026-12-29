@@ -21,6 +21,14 @@ describe("KiwisDigTunnelsToo", () => {
     expect(screen.getByText("Anthony Byledbal")).toBeInTheDocument();
   });
 
+  test("renders the book artwork with its intrinsic dimensions", () => {
+    render(<KiwisDigTunnelsToo />);
+    const artwork = screen.getByAltText("Kiwis Dig Tunnels Too");
+
+    expect(artwork).toHaveAttribute("width", "3200");
+    expect(artwork).toHaveAttribute("height", "4184");
+  });
+
   test("renders a link to the book", () => {
     render(<KiwisDigTunnelsToo />);
     const startReadingLink = screen.getByRole("link", {

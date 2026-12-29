@@ -86,10 +86,10 @@ exports[`Chapter matches the snapshot 1`] = `
         >
           <img
             alt="Copier dans le presse-papiers"
-            height="16"
+            height="516"
             placeholder="empty"
             src="/copy.png"
-            width="13"
+            width="384"
           />
         </button>
       </h3>

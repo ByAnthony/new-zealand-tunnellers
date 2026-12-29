@@ -94,16 +94,14 @@
   display: block;
   margin: 0 auto;
   border-radius: variables.$border-radius;
-  height: 325px;
+  height: auto;
   width: 250px;
 
   @include variables.tablet {
-    height: 350px;
     width: 275px;
   }
 
   @include variables.desktop {
-    height: 400px;
     width: 300px;
   }
 }
